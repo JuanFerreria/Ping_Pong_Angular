@@ -1,0 +1,33 @@
+<div class="container">
+    <h1 class="text-center">Crear Partida</h1>
+    <form [formGroup]="formularioPartida" (ngSubmit)="onSubmit()">
+        <div class="py-3">
+
+            <div class="mb-3">
+                <label for="fechaHora" class="form-label">Fecha y Hora</label>
+                <input type="datetime-local"
+                    class="form-control"
+                    id="fechaHora"
+                    formControlName="fechaHora">
+            </div>
+
+            <div class="mb-3">
+                <label for="idPareja" class="form-label">ID del
+                    contrincante</label>
+                <input type="text"
+                    class="form-control"
+                    id="idPareja"
+                    formControlName="idPareja"
+                    placeholder="Ingrese el id del contrincante">
+            </div>
+
+            <div class="text-end pt-2">
+                <button type="submit" class="btn btn-primary"
+                    [disabled]="formularioPartida.invalid">
+                    Crear Partida
+                </button>
+            </div>
+
+        </div>
+    </form>
+</div>

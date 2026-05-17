@@ -1,0 +1,84 @@
+<div class="container">
+    <form [formGroup]="formularioRegistro" (ngSubmit)="onSubmit()">
+      <div class="form-group mb-3">
+        <label for="exampleInputEmail1">Dirección de correo
+          electrónico</label>
+        <input type="email" class="form-control" id="exampleInputEmail1"
+          aria-describedby="emailHelp"
+          placeholder="Introduce tu correo electrónico" formControlName="email">
+      </div>
+      <div class="form-group mb-3">
+        <label for="inputNombre">Nombre completo</label>
+        <input type="text" class="form-control" id="inputNombre"
+          placeholder="Ingresa tu nombre" formControlName="nombreCompleto">
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="exampleInputPassword1">Contraseña</label>
+        <input type="password" class="form-control"
+          id="exampleInputPassword1"
+          placeholder="Introduce tu contraseña" formControlName="contrasena">
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="exampleInputPassword2">Confirmar contraseña</label>
+        <input type="password" class="form-control"
+          id="exampleInputPassword2"
+          placeholder="Introduce tu contraseña"
+          formControlName="confirmarContrasena">
+      </div>
+
+      <div class="mb-3 row row-cols-auto">
+        <div class="form-check col">
+          <input class="form-check-input" type="radio"
+            formControlName="genero" value="MASCULINO" id="radio1">
+          <label class="form-check-label" for="radio1">Masculino</label>
+        </div>
+
+        <div class="form-check col">
+          <input class="form-check-input" type="radio"
+            formControlName="genero" value="FEMENINO" id="radio2">
+          <label class="form-check-label" for="radio2">Femenino</label>
+        </div>
+
+        <div class="form-check col">
+          <input class="form-check-input" type="radio"
+            formControlName="genero" value="NO_BINARIO" id="radio3">
+          <label class="form-check-label" for="radio3">No binario</label>
+        </div>
+
+        <div class="form-check col">
+          <input class="form-check-input" type="radio"
+            formControlName="genero" value="OTRO" id="radio4">
+          <label class="form-check-label" for="radio4">Otro</label>
+        </div>
+      </div>
+
+      <div class="mb-3 row row-cols-auto">
+        <div class="form-check col">
+          <input class="form-check-input" type="radio"
+            formControlName="nivel" value="BASICO" id="radio5">
+          <label class="form-check-label" for="radio5">Básico</label>
+        </div>
+
+        <div class="form-check col">
+          <input class="form-check-input" type="radio"
+            formControlName="nivel" value="INTERMEDIO" id="radio6">
+          <label class="form-check-label" for="radio6">Intermedio</label>
+        </div>
+
+        <div class="form-check col">
+          <input class="form-check-input" type="radio"
+            formControlName="nivel" value="ALTO" id="radio7">
+          <label class="form-check-label" for="radio7">Alto</label>
+        </div>
+      </div>
+
+      <div class=" text-center mb-3">
+        <button type="submit"
+          class="btn btn-primary btn-lg btn-block"
+          type="submit"
+          [disabled]="!formularioRegistro.valid">Registrarse</button>
+      </div>
+    </form>
+  </div>

@@ -1,0 +1,82 @@
+<div class="container mt-5">
+  <div class="text-center">
+    <h1>Estadísticas de Ping Pong</h1>
+
+    @if (usuario() && usuario()?.id !== '') {
+    <div class="alert alert-success">
+      Estás conectado como <strong>{{ usuario()?.nombre }}</strong> y tu nivel
+      es
+      <strong>{{ usuario()?.nivel }}</strong>.
+    </div>
+    } @else {
+    <div class="alert alert-info">
+      Inicia sesión para registrar tus victorias y subir en el ranking oficial
+      del club.
+    </div>
+    }
+  </div>
+
+  @if (usuario() && usuario()?.id !== '') {
+  <div class="row mt-4">
+    <div class="col">
+      <button type="button" class="btn btn-primary" routerLink="/crear-partida">
+        Crear partida
+      </button>
+    </div>
+  </div>
+
+  @for (partida of listaPartidas(); track partida.id) {
+  <div class="card mt-3">
+    <div class="row g-0 align-items-center">
+      <div class="col-6 col-sm-4 col-md-4 col-lg-3 text-center">
+        <img src="mesas.webp" class="img-fluid" alt="Mesa"
+          style="max-height: 250px; width: 100%; object-fit: cover;">
+      </div>
+      <div class="col-6 col-sm-8 col-md-8 col-lg-9">
+        <div class="card-body">
+          <h5 class="card-title text-uppercase fw-bold">Partida #{{ $index + 1
+            }}</h5>
+          <hr>
+          <p class="card-text mb-1"><strong>Jugador:</strong> {{
+            partida.idUsuarioSolicitante }}</p>
+
+          @if(partida.idPareja != null) {
+          <p class="card-text mb-1"><strong>Oponente:</strong> {{
+            partida.idPareja }}</p>
+          } @else {
+          <p class="card-text mb-1"><strong>Oponente:</strong> <em>Esperando
+              rival...</em></p>
+          }
+
+          <p class="card-text mb-1"><strong>Estado:</strong> {{ partida.estado
+            }}</p>
+          @if (partida.estado === 'FINALIZADA') {
+          @for (item of partida.marcador; track $index) {
+          <p class="card-text"><strong>Del set {{ $index + 1 }} del jugador
+              1:</strong> {{
+            item.puntosJugador1}}</p>
+          <p class="card-text"><strong>Del set {{ $index + 1 }} del jugador
+              2:</strong> {{
+            item.puntosJugador2}}</p>
+          }
+          }
+          <p class="card-text">
+            <small class="text-muted">Fecha y hora: {{ partida.fechaHora |
+              date:'short' }}</small>
+          </p>
+          @if (partida.estado == 'PROGRAMADA') {
+          <button [routerLink]="['/finalizar-partida', partida.id]"
+            class="btn btn-primary">
+            Finalizar partida
+          </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  } @empty {
+  <div class="alert alert-warning mt-3">No hay partidas registradas
+    todavía.</div>
+  }
+  }
+</div>
