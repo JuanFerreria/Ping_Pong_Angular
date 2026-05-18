@@ -1,0 +1,76 @@
+<div class="container">
+    <h1>Cambiar perfil</h1>
+    <form [formGroup]="formularioCambiarDatos" (ngSubmit)="onSubmit()">
+        <div class="form-group mb-3">
+            <label for="nombre">Nombre</label>
+            <input type="text" class="form-control" id="nombre"
+                formControlName="nombre" placeholder="Ingresa tu nombre">
+        </div>
+        <div class="form-group mb-3">
+            <label for="email">Correo electrónico</label>
+            <input type="email" class="form-control" id="email"
+                aria-describedby="emailHelp" formControlName="email"
+                placeholder="Introduce tu correo electrónico">
+        </div>
+        <div class="form-group mb-3">
+            <label for="contrasena">Contraseña</label>
+            <input type="password" class="form-control" id="contrasena"
+                aria-describedby="contrasena" formControlName="contrasena"
+                placeholder="Introduce tu contraseña">
+        </div>
+
+        <div class="mb-3 row row-cols-auto">
+            <div class="form-check col">
+                <input class="form-check-input" type="radio" name="genero"
+                    formControlName="genero" value="MASCULINO" id="radio1">
+                <label class="form-check-label" for="radio1">Masculino</label>
+            </div>
+
+            <div class="form-check col">
+                <input class="form-check-input" type="radio" name="genero"
+                    formControlName="genero" value="FEMENINO" id="radio2">
+                <label class="form-check-label" for="radio2">Femenino</label>
+            </div>
+
+            <div class="form-check col">
+                <input class="form-check-input" type="radio" name="genero"
+                    formControlName="genero" value="NO_BINARIO" id="radio3">
+                <label class="form-check-label" for="radio3">No binario</label>
+            </div>
+
+            <div class="form-check col">
+                <input class="form-check-input" type="radio" name="genero"
+                    formControlName="genero" value="OTRO" id="radio4">
+                <label class="form-check-label" for="radio4">Otro</label>
+            </div>
+        </div>
+
+        <div class="mb-3 row row-cols-auto">
+            <div class="form-check col">
+                <input class="form-check-input" type="radio" name="nivel"
+                    formControlName="nivel" value="BASICO" id="radio5">
+                <label class="form-check-label" for="radio5">Básico</label>
+            </div>
+
+            <div class="form-check col">
+                <input class="form-check-input" type="radio" name="nivel"
+                    formControlName="nivel" value="INTERMEDIO" id="radio6">
+                <label class="form-check-label" for="radio6">Intermedio</label>
+            </div>
+
+            <div class="form-check col">
+                <input class="form-check-input" type="radio" name="nivel"
+                    formControlName="nivel" value="ALTO" id="radio7">
+                <label class="form-check-label" for="radio7">Alto</label>
+            </div>
+        </div>
+        <div class="text-center">
+            <button
+                type="submit"
+                class="btn btn-primary btn-lg btn-block"
+                [disabled]="formularioCambiarDatos.invalid">
+                Cambiar datos
+            </button>
+        </div>
+    </form>
+</div>

@@ -13,10 +13,13 @@ export class User {
     return this._http.post<InicioSesionResponse>(`${this._apiUrl}/login`, { email, contrasena });
   }
 
-register(datos: JugadorCrearResponse): Observable<void> {
-  return this._http.post<void>(`${this._apiUrl}/crear`, datos);
-}
+  register(datos: JugadorCrearResponse): Observable<void> {
+    return this._http.post<void>(`${this._apiUrl}/crear`, datos);
+  }
 
+  cambiarDatos(datos: CambiarDatosJugadorResponse, id: string): Observable<void> {
+    return this._http.put<void>(`${this._apiUrl}/modificar/${id}`, datos);
+  }
 }
 
 export interface InicioSesionResponse {
@@ -39,6 +42,15 @@ export interface JugadorCrearResponse {
   email: String,
   contrasena: String,
   genero: 'MASCULINO' | 'FEMENINO' | 'OTRO' | 'NO_BINARIO',
-  nivel:  'BASICO' | 'INTERMEDIO' | 'ALTO'
+  nivel: 'BASICO' | 'INTERMEDIO' | 'ALTO'
   admin: Boolean,
-} 
+}
+
+export interface CambiarDatosJugadorResponse {
+  url: String,
+  nombre: String,
+  email: String,
+  contrasena: String,
+  genero: 'MASCULINO' | 'FEMENINO' | 'OTRO' | 'NO_BINARIO',
+  nivel: 'BASICO' | 'INTERMEDIO' | 'ALTO'
+}
